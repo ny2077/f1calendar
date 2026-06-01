@@ -40,8 +40,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:64px;d
 .stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;color:var(--white);line-height:1;}
 .stat-label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);margin-top:3px;}
 
-.hero-right{position:relative;height:100vh;}
-#globe-canvas{position:fixed;top:0;right:0;width:55vw;height:100vh;display:block;z-index:1;pointer-events:all;}
+.hero-right{position:relative;height:100vh;overflow:visible;}
+#globe-canvas{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;height:90%;display:block;}
 
 .race-tooltip{position:fixed;background:rgba(8,8,8,0.97);border:1px solid rgba(255,255,255,0.1);padding:14px 18px;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:200;min-width:200px;box-shadow:0 8px 32px rgba(0,0,0,0.6);}
 .tooltip-round{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray);margin-bottom:4px;}
@@ -61,8 +61,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:64px;d
 .partners{padding:60px 48px;border-bottom:1px solid rgba(255,255,255,0.06);}
 .partners-label{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);text-align:center;margin-bottom:32px;}
 .partners-logos{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;}
-.partner-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.2);transition:color 0.3s;cursor:default;}
-.partner-logo:hover{color:rgba(255,255,255,0.5);}
+.partner-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.2);transition:color 0.3s, border-color 0.3s;cursor:default;padding-bottom:4px;border-bottom:2px solid transparent;}
+.partner-logo:hover{color:rgba(255,255,255,0.85);}
+.partner-dhl:hover{color:#FFCC00;border-color:#FFCC00;}
+.partner-lenovo:hover{color:#E2231A;border-color:#E2231A;}
+.partner-aws:hover{color:#FF9900;border-color:#FF9900;}
+.partner-aramco:hover{color:#00A650;border-color:#00A650;}
+.partner-crypto:hover{color:#4B8BF5;border-color:#4B8BF5;}
+.partner-qatar:hover{color:#9B2335;border-color:#9B2335;}
+.partner-heineken:hover{color:#008200;border-color:#008200;}
+.partner-pirelli:hover{color:#CE1126;border-color:#CE1126;}
 
 .teams-section{padding:100px 48px;}
 .section-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
@@ -130,11 +138,11 @@ footer{padding:40px 48px;border-top:1px solid rgba(255,255,255,0.06);display:fle
 <nav>
   <div class="nav-logo"><span>F1</span> Calendar 2026</div>
   <div class="nav-links">
-    <a href="#teams">Teams</a>
-    <a href="#calendar">Calendar</a>
-    <a href="#access">Early Access</a>
+    <a href="teams.html">Teams</a>
+    <a href="calendar.html">Calendar</a>
+    <a href="early-access.html">Early Access</a>
   </div>
-  <button class="nav-cta">Join the Waitlist</button>
+  <a href="early-access.html" class="nav-cta" style="text-decoration:none;">Join the Waitlist</a>
 </nav>
 
 <section class="hero">
@@ -179,7 +187,7 @@ footer{padding:40px 48px;border-top:1px solid rgba(255,255,255,0.06);display:fle
 <section class="partners">
   <div class="partners-label">Official Partners</div>
   <div class="partners-logos">
-    <div class="partner-logo">DHL</div><div class="partner-logo">Lenovo</div><div class="partner-logo">AWS</div><div class="partner-logo">Aramco</div><div class="partner-logo">Crypto.com</div><div class="partner-logo">Qatar Airways</div><div class="partner-logo">Heineken</div><div class="partner-logo">Pirelli</div>
+    <div class="partner-logo partner-dhl">DHL</div><div class="partner-logo partner-lenovo">Lenovo</div><div class="partner-logo partner-aws">AWS</div><div class="partner-logo partner-aramco">Aramco</div><div class="partner-logo partner-crypto">Crypto.com</div><div class="partner-logo partner-qatar">Qatar Airways</div><div class="partner-logo partner-heineken">Heineken</div><div class="partner-logo partner-pirelli">Pirelli</div>
   </div>
 </section>
 
@@ -290,12 +298,12 @@ renderer.setClearColor(0x000000, 0);
 const scene = new THREE.Scene();
 const container = canvas.parentElement;
 
-const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
-camera.position.z = 4.5;
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+camera.position.z = 3.6;
 
 function resize() {
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
+  const w = canvas.offsetWidth;
+  const h = canvas.offsetHeight;
   renderer.setSize(w, h);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
@@ -319,37 +327,32 @@ const nightTexture = loader.load(
 const globeGeo = new THREE.SphereGeometry(1, 64, 64);
 const globeMat = new THREE.MeshPhongMaterial({
   map: nightTexture,
-  specular: new THREE.Color(0x333333),
-  shininess: 15,
+  emissiveMap: nightTexture,
+  emissive: new THREE.Color(0x111122),
+  emissiveIntensity: 0.6,
+  specular: new THREE.Color(0x222233),
+  shininess: 10,
 });
 const globe = new THREE.Mesh(globeGeo, globeMat);
 scene.add(globe);
 
-// Subtle atmosphere
+// Thin subtle atmosphere — just a hint of blue
 const atmGeo = new THREE.SphereGeometry(1.06, 32, 32);
 const atmMat = new THREE.MeshBasicMaterial({
-  color: 0x4488ff,
+  color: 0x2255aa,
   transparent: true,
-  opacity: 0.06,
+  opacity: 0.07,
   side: THREE.BackSide
 });
 scene.add(new THREE.Mesh(atmGeo, atmMat));
 
-// Red atmosphere glow
-const redAtmGeo = new THREE.SphereGeometry(1.1, 32, 32);
-const redAtmMat = new THREE.MeshBasicMaterial({
-  color: 0xE8002D,
-  transparent: true,
-  opacity: 0.025,
-  side: THREE.BackSide
-});
-scene.add(new THREE.Mesh(redAtmGeo, redAtmMat));
+// Lighting — single dominant source, soft fill
+scene.add(new THREE.AmbientLight(0x223355, 1.8));
 
-// Lighting to match night earth
-scene.add(new THREE.AmbientLight(0x111122, 1));
-const sunLight = new THREE.DirectionalLight(0xffeedd, 0.6);
-sunLight.position.set(3, 1, 2);
-scene.add(sunLight);
+// One main light from front-right, not too intense
+const mainLight = new THREE.DirectionalLight(0xffffff, 0.5);
+mainLight.position.set(2, 0.5, 2);
+scene.add(mainLight);
 
 // Lat/Lon to 3D — corrected projection
 function latLonToVec3(lat, lon, r = 1.015) {
@@ -369,33 +372,61 @@ const pinMeshes = [];
 
 races.forEach((race, i) => {
   const pos = latLonToVec3(race.lat, race.lon);
+  const normal = pos.clone().normalize();
 
   let color;
   if (race.status === 'completed') color = 0x00D2BE;
-  else if (race.status === 'next') color = 0xFF2244;
+  else if (race.status === 'next') color = 0xFFD700;
   else color = 0xE8002D;
 
-  // Pin dot
-  const geo = new THREE.SphereGeometry(0.018, 10, 10);
-  const mat = new THREE.MeshBasicMaterial({color: new THREE.Color(color)});
-  const pin = new THREE.Mesh(geo, mat);
-  pin.position.copy(pos);
-  pin.userData = {race, baseColor: color};
-  pinGroup.add(pin);
-  pinMeshes.push(pin);
+  const threeColor = new THREE.Color(color);
 
-  // Outer ring
-  const ringGeo = new THREE.RingGeometry(0.022, 0.032, 20);
-  const ringMat = new THREE.MeshBasicMaterial({
-    color: new THREE.Color(color),
+  // Main glowing core — bright center dot
+  const coreGeo = new THREE.SphereGeometry(0.012, 16, 16);
+  const coreMat = new THREE.MeshBasicMaterial({color: 0xffffff});
+  const core = new THREE.Mesh(coreGeo, coreMat);
+  core.position.copy(pos);
+  core.userData = {race, baseColor: color, isCore: true};
+  pinGroup.add(core);
+  pinMeshes.push(core);
+
+  // Colored mid sphere
+  const midGeo = new THREE.SphereGeometry(0.018, 16, 16);
+  const midMat = new THREE.MeshBasicMaterial({
+    color: threeColor,
     transparent: true,
-    opacity: race.status === 'completed' ? 0.7 : 0.45,
+    opacity: 0.9
+  });
+  const mid = new THREE.Mesh(midGeo, midMat);
+  mid.position.copy(pos);
+  pinGroup.add(mid);
+
+  // Inner ring — tight
+  const ring1Geo = new THREE.RingGeometry(0.021, 0.027, 32);
+  const ring1Mat = new THREE.MeshBasicMaterial({
+    color: threeColor,
+    transparent: true,
+    opacity: 0.8,
     side: THREE.DoubleSide
   });
-  const ring = new THREE.Mesh(ringGeo, ringMat);
-  ring.position.copy(pos);
-  ring.lookAt(pos.clone().multiplyScalar(3));
-  pinGroup.add(ring);
+  const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
+  ring1.position.copy(pos);
+  ring1.lookAt(pos.clone().multiplyScalar(3));
+  pinGroup.add(ring1);
+
+  // Outer ring — loose pulse effect
+  const ring2Geo = new THREE.RingGeometry(0.032, 0.036, 32);
+  const ring2Mat = new THREE.MeshBasicMaterial({
+    color: threeColor,
+    transparent: true,
+    opacity: 0.35,
+    side: THREE.DoubleSide
+  });
+  const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+  ring2.position.copy(pos);
+  ring2.lookAt(pos.clone().multiplyScalar(3));
+  ring2.userData = {isPulseRing: true, index: i};
+  pinGroup.add(ring2);
 });
 
 // Interaction
@@ -487,12 +518,7 @@ canvas.addEventListener('mouseleave', () => {
   if (hoveredPin) { hoveredPin.scale.setScalar(1); hoveredPin = null; }
 });
 
-// Mouse wheel zoom
-canvas.addEventListener('wheel', e => {
-  e.preventDefault();
-  camera.position.z += e.deltaY * 0.002;
-  camera.position.z = Math.max(1.5, Math.min(6.0, camera.position.z));
-}, {passive: false});
+
 
 // Animate
 let t = 0;
@@ -509,8 +535,17 @@ function animate() {
   // Pulse pins
   pinMeshes.forEach((pin, i) => {
     if (pin !== hoveredPin) {
-      const s = 1 + Math.sin(t * 2.5 + i * 0.7) * 0.18;
+      const s = 1 + Math.sin(t * 2.5 + i * 0.7) * 0.2;
       pin.scale.setScalar(s);
+    }
+  });
+
+  // Pulse outer rings
+  pinGroup.children.forEach(child => {
+    if (child.userData.isPulseRing) {
+      const s = 1 + Math.sin(t * 2 + child.userData.index * 0.7) * 0.3;
+      child.scale.setScalar(s);
+      child.material.opacity = 0.15 + Math.sin(t * 2 + child.userData.index * 0.7) * 0.15;
     }
   });
 
