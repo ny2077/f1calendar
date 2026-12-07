@@ -115,7 +115,7 @@ footer{padding:40px 48px;border-top:1px solid rgba(255,255,255,0.06);display:fle
 </section>
 
 <section class="standings-bar">
-  <div class="standings-label">Constructor Standings — After Round 5 · Canadian GP · Mercedes lead by 72pts</div>
+  <div class="standings-label">Final Constructor Standings — After Round 23 · Abu Dhabi GP · Mercedes champions by 191pts</div>
   <div class="standings-list" id="standings"></div>
 </section>
 
@@ -135,52 +135,52 @@ footer{padding:40px 48px;border-top:1px solid rgba(255,255,255,0.06);display:fle
 const teams = [
   {
     pos:1, name:'Mercedes', engine:'Mercedes Power Unit', engineColor:'#00D2BE', color:'#00D2BE',
-    pts:219, wins:5, podiums:8, posChange:'same',
+    pts:736, wins:13, posChange:'up',
     drivers:[
-      {num:63,name:'George Russell',country:'United Kingdom 🇬🇧',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/G/GEORUS01_George_Russell/georus01.png'},
       {num:12,name:'Kimi Antonelli',country:'Italy 🇮🇹',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/A/ANDANT01_Andrea_Antonelli/andant01.png'},
+      {num:63,name:'George Russell',country:'United Kingdom 🇬🇧',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/G/GEORUS01_George_Russell/georus01.png'},
     ],
-    fact:'<strong>Dominant start to 2026.</strong> Mercedes have won all five races so far — Russell took Australia while Antonelli swept the next four in stunning fashion.'
+    fact:'<strong>Double champions.</strong> Kimi Antonelli took the drivers\' title with 10 wins, and George Russell added 3 more as Mercedes won 13 of 23 races.'
   },
   {
     pos:2, name:'Ferrari', engine:'Ferrari Power Unit', engineColor:'#E8002D', color:'#E8002D',
-    pts:147, wins:0, podiums:6, posChange:'up',
+    pts:545, wins:2, posChange:'up',
     drivers:[
-      {num:16,name:'Charles Leclerc',country:'Monaco 🇲🇨',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/C/CHALEC01_Charles_Leclerc/chalec01.png'},
       {num:44,name:'Lewis Hamilton',country:'United Kingdom 🇬🇧',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/L/LEWHAM01_Lewis_Hamilton/lewham01.png'},
+      {num:16,name:'Charles Leclerc',country:'Monaco 🇲🇨',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/C/CHALEC01_Charles_Leclerc/chalec01.png'},
     ],
-    fact:'<strong>The dream team.</strong> Hamilton\'s shock move from Mercedes to Ferrari made global headlines. The pressure is on to deliver the championship Ferrari craves.'
+    fact:'<strong>Runners-up.</strong> Hamilton won in Barcelona and Leclerc won at Silverstone, enough to secure second in the constructors\' championship.'
   },
   {
-    pos:3, name:'McLaren', engine:'Mercedes Power Unit', engineColor:'#FF8000', color:'#FF8000',
-    pts:106, wins:0, podiums:2, posChange:'down',
+    pos:3, name:'Red Bull Racing', engine:'Ford Power Unit', engineColor:'#3671C6', color:'#3671C6',
+    pts:485, wins:5, posChange:'same',
     drivers:[
-      {num:4,name:'Lando Norris',country:'United Kingdom 🇬🇧',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/L/LANNOR01_Lando_Norris/lannor01.png'},
-      {num:81,name:'Oscar Piastri',country:'Australia 🇦🇺',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/O/OSCPIA01_Oscar_Piastri/oscpia01.png'},
-    ],
-    fact:'<strong>Reigning champions under pressure.</strong> McLaren defend their 2025 title but are struggling to find pace with the new regulations after dominating last season.'
-  },
-  {
-    pos:4, name:'Red Bull Racing', engine:'Ford Power Unit', engineColor:'#3671C6', color:'#3671C6',
-    pts:57, wins:0, podiums:1, posChange:'down',
-    drivers:[
-      {num:1,name:'Max Verstappen',country:'Netherlands 🇳🇱',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png'},
+      {num:3,name:'Max Verstappen',country:'Netherlands 🇳🇱',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png'},
       {num:6,name:'Isack Hadjar',country:'France 🇫🇷',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/I/ISAHAD01_Isack_Hadjar/isahad01.png'},
     ],
-    fact:'<strong>New era, new engine.</strong> The Ford-Red Bull partnership is historic. Verstappen chases a fifth title despite a slow start to the new regulations.'
+    fact:'<strong>Late-season charge.</strong> Verstappen won five of the last eight races, including the Abu Dhabi finale, to finish P2 in the drivers\' standings. Red Bull pipped McLaren to P3 by a single point.'
   },
   {
-    pos:5, name:'Haas', engine:'Ferrari Power Unit', engineColor:'#B6BABD', color:'#B6BABD',
-    pts:19, wins:0, podiums:0, posChange:'up',
+    pos:4, name:'McLaren', engine:'Mercedes Power Unit', engineColor:'#FF8000', color:'#FF8000',
+    pts:484, wins:3, posChange:'down',
     drivers:[
-      {num:31,name:'Esteban Ocon',country:'France 🇫🇷',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/E/ESTOCO01_Esteban_Ocon/estoco01.png'},
-      {num:87,name:'Oliver Bearman',country:'United Kingdom 🇬🇧',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/O/OLIBEA01_Oliver_Bearman/olibea01.png'},
+      {num:1,name:'Lando Norris',country:'United Kingdom 🇬🇧',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/L/LANNOR01_Lando_Norris/lannor01.png'},
+      {num:81,name:'Oscar Piastri',country:'Australia 🇦🇺',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/O/OSCPIA01_Oscar_Piastri/oscpia01.png'},
     ],
-    fact:'<strong>Surprise package.</strong> Haas have exceeded expectations in 2026, scoring consistent points with their exciting young driver pairing from the very first round.'
+    fact:'<strong>Title defence fell short.</strong> Norris won in Hungary, Zandvoort and Brazil, but a five-second penalty in Abu Dhabi dropped McLaren to P4, one point behind Red Bull.'
+  },
+  {
+    pos:5, name:'Racing Bulls', engine:'Ford Power Unit', engineColor:'#6692FF', color:'#6692FF',
+    pts:116, wins:0, posChange:'up',
+    drivers:[
+      {num:30,name:'Liam Lawson',country:'New Zealand 🇳🇿',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/L/LIALAW01_Liam_Lawson/lialaw01.png'},
+      {num:41,name:'Arvid Lindblad',country:'United Kingdom 🇬🇧',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/A/ARVLIN01_Arvid_Lindblad/arvlin01.png'},
+    ],
+    fact:'<strong>Best of the rest.</strong> Racing Bulls finished fifth, with Liam Lawson scoring 91 of their 116 points.'
   },
   {
     pos:6, name:'Alpine', engine:'Renault Power Unit', engineColor:'#0093CC', color:'#0093CC',
-    pts:35, wins:0, podiums:0, posChange:'same',
+    pts:89, wins:0, posChange:'up',
     drivers:[
       {num:10,name:'Pierre Gasly',country:'France 🇫🇷',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/P/PIEGAS01_Pierre_Gasly/piegas01.png'},
       {num:43,name:'Franco Colapinto',country:'Argentina 🇦🇷',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/F/FRNCOL01_Franco_Colapinto/frncol01.png'},
@@ -188,50 +188,50 @@ const teams = [
     fact:'<strong>Colapinto\'s big break.</strong> The Argentine rookie secured his full-time seat after impressing on loan at Williams in 2025. Alpine are targeting a return to form.'
   },
   {
-    pos:7, name:'Williams', engine:'Mercedes Power Unit', engineColor:'#37BEDD', color:'#37BEDD',
-    pts:7, wins:0, podiums:0, posChange:'up',
+    pos:7, name:'Haas', engine:'Ferrari Power Unit', engineColor:'#B6BABD', color:'#B6BABD',
+    pts:32, wins:0, posChange:'up',
     drivers:[
-      {num:23,name:'Alex Albon',country:'Thailand 🇹🇭',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/A/ALEALB01_Alexander_Albon/alealb01.png'},
-      {num:55,name:'Carlos Sainz',country:'Spain 🇪🇸',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/C/CARSAI01_Carlos_Sainz/carsai01.png'},
+      {num:87,name:'Oliver Bearman',country:'United Kingdom 🇬🇧',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/O/OLIBEA01_Oliver_Bearman/olibea01.png'},
+      {num:31,name:'Esteban Ocon',country:'France 🇫🇷',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/E/ESTOCO01_Esteban_Ocon/estoco01.png'},
     ],
-    fact:'<strong>Sainz joins the revival.</strong> Carlos Sainz\'s arrival at Williams signals serious ambition. The team are building on improved form from 2025 with Mercedes power.'
+    fact:'<strong>Midfield fighters.</strong> Haas finished seventh on 32 points, just ahead of Audi.'
   },
   {
-    pos:8, name:'Aston Martin', engine:'Honda Power Unit', engineColor:'#358C75', color:'#358C75',
-    pts:1, wins:0, podiums:0, posChange:'down',
+    pos:8, name:'Audi', engine:'Audi Power Unit', engineColor:'#F50537', color:'#F50537',
+    pts:29, wins:0, posChange:'new',
     drivers:[
-      {num:14,name:'Fernando Alonso',country:'Spain 🇪🇸',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/F/FERALO01_Fernando_Alonso/feralo01.png'},
-      {num:18,name:'Lance Stroll',country:'Canada 🇨🇦',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/L/LANSTR01_Lance_Stroll/lanstr01.png'},
-    ],
-    fact:'<strong>Alonso at 44.</strong> The two-time champion shows zero signs of slowing down. Honda\'s new power unit was expected to boost Aston Martin — still waiting for it to click.'
-  },
-  {
-    pos:9, name:'Racing Bulls', engine:'Ford Power Unit', engineColor:'#6692FF', color:'#6692FF',
-    pts:21, wins:0, podiums:0, posChange:'same',
-    drivers:[
-      {num:30,name:'Liam Lawson',country:'New Zealand 🇳🇿',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/L/LIALAW01_Liam_Lawson/lialaw01.png'},
-      {num:7,name:'Arvid Lindblad',country:'United Kingdom 🇬🇧',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/A/ARVLIN01_Arvid_Lindblad/arvlin01.png'},
-    ],
-    fact:'<strong>The next generation.</strong> Lindblad at 18 is one of the most hyped rookies in years. Racing Bulls field the youngest average age lineup on the 2026 grid.'
-  },
-  {
-    pos:10, name:'Audi', engine:'Audi Power Unit', engineColor:'#F50537', color:'#F50537',
-    pts:2, wins:0, podiums:0, posChange:'new',
-    drivers:[
-      {num:27,name:'Nico Hülkenberg',country:'Germany 🇩🇪',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/N/NICHUL01_Nico_Hulkenberg/nichul01.png'},
       {num:5,name:'Gabriel Bortoleto',country:'Brazil 🇧🇷',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/G/GABBOR01_Gabriel_Bortoleto/gabbor01.png'},
+      {num:27,name:'Nico Hülkenberg',country:'Germany 🇩🇪',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/N/NICHUL01_Nico_Hulkenberg/nichul01.png'},
     ],
     fact:'<strong>Historic debut.</strong> Audi\'s arrival as a full works team is the biggest manufacturer entry since BMW in 2006. Their bespoke power unit is still finding its feet.'
   },
   {
+    pos:9, name:'Williams', engine:'Mercedes Power Unit', engineColor:'#37BEDD', color:'#37BEDD',
+    pts:16, wins:0, posChange:'down',
+    drivers:[
+      {num:55,name:'Carlos Sainz',country:'Spain 🇪🇸',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/C/CARSAI01_Carlos_Sainz/carsai01.png'},
+      {num:23,name:'Alex Albon',country:'Thailand 🇹🇭',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/A/ALEALB01_Alexander_Albon/alealb01.png'},
+    ],
+    fact:'<strong>Sainz joins the revival.</strong> Carlos Sainz\'s arrival at Williams signals serious ambition. The team are building on improved form from 2025 with Mercedes power.'
+  },
+  {
+    pos:10, name:'Aston Martin', engine:'Honda Power Unit', engineColor:'#358C75', color:'#358C75',
+    pts:7, wins:0, posChange:'down',
+    drivers:[
+      {num:14,name:'Fernando Alonso',country:'Spain 🇪🇸',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/F/FERALO01_Fernando_Alonso/feralo01.png'},
+      {num:18,name:'Lance Stroll',country:'Canada 🇨🇦',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/L/LANSTR01_Lance_Stroll/lanstr01.png'},
+    ],
+    fact:'<strong>Alonso at 44.</strong> The two-time champion shows zero signs of slowing down. Honda\'s new power unit was expected to boost Aston Martin, but the team finished tenth with just 7 points.'
+  },
+  {
     pos:11, name:'Cadillac', engine:'GM Power Unit', engineColor:'#CC0000', color:'#CC0000',
-    pts:0, wins:0, podiums:0, posChange:'new',
+    pts:0, wins:0, posChange:'new',
     fullWidth:true,
     drivers:[
       {num:77,name:'Valtteri Bottas',country:'Finland 🇫🇮',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/V/VALBOT01_Valtteri_Bottas/valbot01.png'},
       {num:11,name:'Sergio Pérez',country:'Mexico 🇲🇽',img:'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_1320/content/dam/fom-website/drivers/S/SERPER01_Sergio_Perez/serper01.png'},
     ],
-    fact:'<strong>American dream.</strong> Cadillac is the first American constructor in F1 since the 1980s. Backed by General Motors, they are the story of the 2026 grid — though points have been elusive so far.'
+    fact:'<strong>American dream.</strong> Cadillac is the first American constructor in F1 since the 1980s. Backed by General Motors, they completed their debut season without scoring a point.'
   },
 ];
 
@@ -255,10 +255,10 @@ teams.forEach(t => {
 
 // Position change label
 function posChangeHTML(change) {
-  if(change==='up') return '<span class="pos-change pos-up">▲ Gained</span>';
-  if(change==='down') return '<span class="pos-change pos-down">▼ Lost</span>';
+  if(change==='up') return '<span class="pos-change pos-up">▲ Up vs 2025</span>';
+  if(change==='down') return '<span class="pos-change pos-down">▼ Down vs 2025</span>';
   if(change==='new') return '<span class="pos-change pos-same">★ New Entry</span>';
-  return '<span class="pos-change pos-same">— Unchanged</span>';
+  return '<span class="pos-change pos-same">— Same as 2025</span>';
 }
 
 // Team cards
@@ -299,7 +299,7 @@ teams.forEach(t => {
     </div>
     <div class="team-stats">
       <div class="team-stat"><div class="team-stat-val" style="color:${t.color};">${t.wins}</div><div class="team-stat-label">Wins</div></div>
-      <div class="team-stat"><div class="team-stat-val">${t.podiums}</div><div class="team-stat-label">Podiums</div></div>
+      <div class="team-stat"><div class="team-stat-val">${t.pts}</div><div class="team-stat-label">Points</div></div>
       <div class="team-stat"><div class="team-stat-val">#${t.pos}</div><div class="team-stat-label">Position</div></div>
     </div>
     <div class="team-fact">${t.fact}</div>
